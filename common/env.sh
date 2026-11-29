@@ -12,3 +12,4 @@ path_prepend "$HOME/.local/bin"
 
 export STARSHIP_CONFIG="$DOTFILES/starship.toml"
 export MISE_GLOBAL_CONFIG_FILE="$DOTFILES/mise/global.toml"
+export PIP_REQUIRE_VIRTUALENV=true
