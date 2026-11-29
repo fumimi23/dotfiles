@@ -18,7 +18,7 @@ macOS（zsh）と WSL Ubuntu（bash）のシェル設定。
 
 mise のグローバル設定は `mise/global.toml` に書く。`mise use -g` もこのファイルを書き換える。`~/.config/mise/config.toml` は置かない。mise は親ディレクトリをたどって `.config/mise/config.toml` も探すので、このファイルは `$HOME` のプロジェクト設定として読まれ、`$HOME` 配下では `mise/global.toml` より優先される。
 
-venv の外の `pip install` は止める。`common/env.sh` で `PIP_REQUIRE_VIRTUALENV=true` にしているので、venv の外で `pip install` すると `ERROR: Could not find an activated virtualenv (required).` で止まる。mise が `.python-version` を読んで入れる Python には PEP 668 の `EXTERNALLY-MANAGED` が無く、止めないと、同じ版を使う全プロジェクトで共有する site-packages に入るため。venv の Python（`<venv>/bin/python -m pip`）からは、activate していなくても止まらない。止めずに実行したい手順では、`PIP_REQUIRE_VIRTUALENV=false pip install ...` のように付けて実行する。
+venv の外の `pip install` は止める。`common/env.sh` で `PIP_REQUIRE_VIRTUALENV=true` にしているので、venv の外で `pip install` すると（`uninstall`・`download`・`wheel` も） `ERROR: Could not find an activated virtualenv (required).` で止まる。mise が `.python-version` を読んで入れる Python には PEP 668 の `EXTERNALLY-MANAGED` が無く、止めないと、同じ版を使う全プロジェクトで共有する site-packages に入るため。venv の Python（`<venv>/bin/python -m pip`）からは、activate していなくても止まらない。止めずに実行したい手順では、`PIP_REQUIRE_VIRTUALENV=false pip install ...` のように付けて実行する。
 
 ## セットアップ
 
